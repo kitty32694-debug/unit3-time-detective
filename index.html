@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3 時間偵探大冒險｜八年級英文互動闖關</title>
+  <style>
+    :root {
+      --navy-900: #0b1f3a;
+      --navy-800: #13315c;
+      --navy-700: #1d467e;
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+      --yellow-300: #fde047;
+      --yellow-400: #facc15;
+      --yellow-500: #eab308;
+      --green-100: #dcfce7;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-800: #166534;
+      --orange-100: #ffedd5;
+      --orange-500: #f97316;
+      --orange-600: #ea580c;
+      --orange-800: #9a3412;
+      --slate-50: #f8fafc;
+      --slate-200: #e2e8f0;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 6px rgba(11, 31, 58, 0.08);
+      --shadow-md: 0 8px 20px rgba(11, 31, 58, 0.14);
+      --shadow-lg: 0 14px 32px rgba(11, 31, 58, 0.22);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 240px, var(--sky-100) 240px, var(--sky-50) 100%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px 14px 40px;
+    }
+
+    /* Top Header & Progress Bar */
+    .top-header {
+      background: rgba(19, 49, 92, 0.96);
+      color: var(--white);
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .top-brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--yellow-400);
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 var(--yellow-500);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--white);
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--sky-200);
+      word-break: break-word;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Progress Stepper */
+    .progress-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .step-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 48px;
+      padding: 6px 6px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      color: var(--sky-200);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .step-pill:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .step-pill.active {
+      background: var(--yellow-400);
+      color: var(--navy-900);
+      border-color: var(--yellow-300);
+      box-shadow: 0 3px 0 var(--yellow-500);
+    }
+
+    .step-pill.completed:not(.active) {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--green-500);
+      color: #dcfce7;
+    }
+
+    .step-pill .step-icon {
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .step-pill .step-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+      text-align: center;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--yellow-400);
+      color: var(--navy-900);
+      border-color: var(--yellow-500);
+      box-shadow: 0 4px 0 var(--yellow-500);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--yellow-300);
+    }
+
+    .btn-secondary {
+      background: var(--navy-800);
+      color: var(--white);
+      border-color: var(--navy-700);
+      box-shadow: 0 3px 0 var(--navy-900);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--navy-700);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy-800);
+      border-color: var(--sky-400);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--sky-100);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.3);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-success {
+      background: var(--green-600);
+      color: var(--white);
+      border-color: var(--green-800);
+      box-shadow: 0 4px 0 var(--green-800);
+    }
+
+    /* Main Card Container */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--sky-200);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Notice Banner */
+    .notice-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #fef9c3;
+      border: 2px solid var(--yellow-400);
+      color: var(--navy-900);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Stage Header Bar */
+    .stage-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--sky-200);
+    }
+
+    .stage-nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stage-heading {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--sky-100);
+      color: var(--navy-800);
+      border: 1px solid var(--sky-200);
+    }
+
+    .chip-yellow {
+      background: #fef08a;
+      border-color: var(--yellow-400);
+      color: var(--navy-900);
+    }
+
+    .chip-green {
+      background: var(--green-100);
+      border-color: var(--green-500);
+      color: var(--green-800);
+    }
+
+    /* Home Map */
+    .hero-box {
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 2px solid var(--sky-400);
+    }
+
+    .hero-box h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: var(--yellow-300);
+    }
+
+    .hero-box p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--sky-100);
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stage-card {
+      border: 2px solid var(--sky-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--sky-50);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .stage-card.unlocked {
+      background: var(--white);
+      border-color: var(--sky-400);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-card.done {
+      border-color: var(--green-500);
+      background: #f0fdf4;
+    }
+
+    .stage-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stage-card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .stage-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-open { background: #fef08a; color: var(--navy-900); }
+    .tag-lock { background: var(--slate-200); color: var(--slate-700); }
+    .tag-done { background: var(--green-100); color: var(--green-800); }
+
+    .stage-card-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--slate-700);
+    }
+
+    /* Stage 1: Clock & Options */
+    .clock-stage-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .clock-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--sky-50);
+      border: 2px solid var(--sky-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .clock-svg {
+      width: 220px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(11, 31, 58, 0.14));
+    }
+
+    .clock-prompt {
+      margin: 10px 0 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-800);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--sky-200);
+      background: var(--white);
+      color: var(--navy-900);
+      font-size: 1.12rem;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--sky-100);
+      border-color: var(--sky-500);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy-800);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .option-btn.is-correct {
+      background: var(--green-100);
+      border-color: var(--green-600);
+      color: var(--green-800);
+      animation: popSuccess 0.45s ease;
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--green-600);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--orange-100);
+      border-color: var(--orange-600);
+      color: var(--orange-800);
+      animation: shakeError 0.36s ease;
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--orange-600);
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      font-size: 0.98rem;
+    }
+
+    .feedback-box.correct {
+      background: var(--green-100);
+      border-color: var(--green-600);
+      color: var(--green-800);
+      animation: popSuccess 0.45s ease;
+    }
+
+    .feedback-box.wrong {
+      background: var(--orange-100);
+      border-color: var(--orange-600);
+      color: var(--orange-800);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-body {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .feedback-rule {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.22);
+      font-size: 0.9rem;
+    }
+
+    .stage-footer-action {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Stage 2: Grammar Sort */
+    .grammar-hint-banner {
+      background: var(--navy-800);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .grammar-hint-banner strong {
+      color: var(--yellow-300);
+    }
+
+    .sort-instruction {
+      background: #fef9c3;
+      border: 2px solid var(--yellow-400);
+      color: var(--navy-900);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .cards-pool {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+      min-height: 60px;
+    }
+
+    .sort-card {
+      background: var(--white);
+      border: 2px solid var(--sky-400);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .sort-card:active {
+      cursor: grabbing;
+    }
+
+    .sort-card.selected {
+      background: #fef9c3;
+      border-color: var(--yellow-500);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+    }
+
+    .sort-card.shake {
+      background: var(--orange-100);
+      border-color: var(--orange-600);
+      animation: shakeError 0.4s ease;
+    }
+
+    .sort-card-sentence {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      word-break: break-word;
+    }
+
+    .sort-card-grip {
+      font-size: 1.1rem;
+      color: var(--slate-500);
+      flex-shrink: 0;
+    }
+
+    .drag-clone {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.94;
+      transform: scale(1.03);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--yellow-500);
+      background: #fef9c3;
+    }
+
+    .zones-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .drop-zone {
+      border: 3px dashed var(--sky-400);
+      border-radius: var(--radius-md);
+      background: var(--sky-50);
+      padding: 14px;
+      min-height: 130px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .drop-zone.ready-target {
+      border-color: var(--yellow-500);
+      background: #fefce8;
+      cursor: pointer;
+    }
+
+    .drop-zone.drag-over {
+      border-color: var(--navy-800);
+      background: var(--sky-200);
+      transform: scale(1.01);
+    }
+
+    .zone-header-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--navy-800);
+      background: var(--navy-800);
+      color: var(--white);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .zone-header-btn:hover {
+      background: var(--navy-700);
+    }
+
+    .zone-formula {
+      font-size: 0.82rem;
+      background: var(--yellow-400);
+      color: var(--navy-900);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .zone-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sorted-item {
+      background: var(--green-100);
+      border: 2px solid var(--green-600);
+      border-radius: 12px;
+      padding: 10px 12px;
+      animation: popSuccess 0.35s ease;
+    }
+
+    .sorted-item-en {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--green-800);
+    }
+
+    .sorted-item-zh {
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      margin-top: 2px;
+    }
+
+    /* Stage 3: Scenario */
+    .scenario-box {
+      background: linear-gradient(135deg, var(--sky-100), var(--sky-50));
+      border: 2px solid var(--sky-400);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .scenario-emoji {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .scenario-text {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    /* Completion & Reward */
+    .complete-panel {
+      background: linear-gradient(180deg, #f0fdf4, #ffffff);
+      border: 3px solid var(--green-500);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      text-align: center;
+      margin-top: 14px;
+      animation: popSuccess 0.45s ease;
+    }
+
+    .complete-panel h3 {
+      margin: 6px 0;
+      font-size: 1.35rem;
+      color: var(--green-800);
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--navy-900);
+      margin: 8px 0;
+    }
+
+    .goal-badge {
+      display: inline-block;
+      background: var(--sky-100);
+      border: 2px solid var(--sky-400);
+      color: var(--navy-900);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 8px 0 14px;
+      text-align: left;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .reward-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 16px 0;
+      text-align: left;
+    }
+
+    .reward-stat {
+      background: var(--white);
+      border: 2px solid var(--sky-200);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    /* Modal for Teacher Checklist & Core Knowledge */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 58, 0.72);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px 18px;
+      border: 3px solid var(--yellow-400);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--sky-100);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--navy-900);
+    }
+
+    .knowledge-section {
+      background: var(--sky-50);
+      border: 2px solid var(--sky-200);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .knowledge-section h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--navy-800);
+    }
+
+    .knowledge-section ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .teacher-check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .teacher-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fefce8;
+      border: 1px solid var(--yellow-400);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+    }
+
+    .teacher-check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--navy-800);
+    }
+
+    /* Animations */
+    @keyframes popSuccess {
+      0% { transform: scale(0.96); }
+      55% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Desktop / Tablet Enhancements (>= 680px) */
+    @media (min-width: 680px) {
+      .app-shell {
+        padding: 20px 22px 52px;
+      }
+
+      .brand-title {
+        font-size: 1.45rem;
+      }
+
+      .step-pill {
+        flex-direction: row;
+        gap: 6px;
+        font-size: 0.88rem;
+      }
+
+      .stage-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .clock-stage-layout {
+        grid-template-columns: 260px 1fr;
+      }
+
+      .cards-pool {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .zones-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grammar-hint-banner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .reward-summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Stage Progress -->
+    <header class="top-header">
+      <div class="top-brand-row">
+        <div class="brand-title-wrap">
+          <div class="brand-badge" aria-hidden="true">🕵️</div>
+          <div>
+            <h1 class="brand-title">Unit 3 時間偵探大冒險</h1>
+            <p class="brand-subtitle">Mom Was Doing the Dishes at Half Past Twelve</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn btn-ghost-light" id="openTeacherBtn">👩‍🏫 教師核對與重點</button>
+        </div>
+      </div>
+
+      <nav class="progress-stepper" aria-label="關卡進度">
+        <button type="button" class="step-pill active" id="nav-stage1" data-nav="stage1">
+          <span class="step-icon" id="nav-icon-1">⏰</span>
+          <span class="step-label">1. 時間偵探</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-stage2" data-nav="stage2" disabled>
+          <span class="step-icon" id="nav-icon-2">🔒</span>
+          <span class="step-label">2. 文法分類</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-stage3" data-nav="stage3" disabled>
+          <span class="step-icon" id="nav-icon-3">🔒</span>
+          <span class="step-label">3. 情境解謎</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-reward" data-nav="reward" disabled>
+          <span class="step-icon" id="nav-icon-reward">🔒</span>
+          <span class="step-label">🏆 總成績</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- View: Home / Mission Map -->
+    <main id="view-home" class="card">
+      <div class="hero-box">
+        <h2>🔍 歡迎來到時間偵探事務所！</h2>
+        <p>跟著偵探任務依序破解三道關卡，練習英文時間說法、過去進行式 vs. 過去簡單式，以及 <strong>when</strong> 連接句型！（課中練習約 15 分鐘）</p>
+      </div>
+
+      <div class="notice-pill">
+        <span>⚠️</span>
+        <span>本網頁為原創課中練習題，不收集任何學生個資；未經教師核對之教材特定內容標示「核對後才計分」。</span>
+      </div>
+
+      <div class="stage-grid">
+        <section class="stage-card unlocked" id="home-card-1">
+          <div class="stage-card-top">
+            <h3 class="stage-card-title">⏰ 第一關：Time Detective 時間偵探</h3>
+            <span class="stage-tag tag-open" id="home-tag-1">已解鎖</span>
+          </div>
+          <p class="stage-card-desc">觀察指針時鐘，選出正確的 past / to / half past / a quarter 時間表達（共 6 題・約 4 分鐘）。</p>
+          <button type="button" class="btn btn-primary" id="home-btn-1" data-go="stage1">🚀 開始第一關</button>
+        </section>
+
+        <section class="stage-card" id="home-card-2">
+          <div class="stage-card-top">
+            <h3 class="stage-card-title">🗂️ 第二關：Grammar Sort 文法分類王</h3>
+            <span class="stage-tag tag-lock" id="home-tag-2">🔒 過關解鎖</span>
+          </div>
+          <p class="stage-card-desc">將 8 張英文句子卡分類到 Past Continuous 與 Simple Past（支援拖拉或點選・約 5 分鐘）。</p>
+          <button type="button" class="btn btn-primary" id="home-btn-2" data-go="stage2" disabled>🔒 完成第一關後解鎖</button>
+        </section>
+
+        <section class="stage-card" id="home-card-3">
+          <div class="stage-card-top">
+            <h3 class="stage-card-title">🧩 第三關：What Happened? 情境解謎</h3>
+            <span class="stage-tag tag-lock" id="home-tag-3">🔒 過關解鎖</span>
+          </div>
+          <p class="stage-card-desc">閱讀 5 個生活情境，運用「過去進行式 + when + 過去簡單式」選出正確句子（共 5 題・約 6 分鐘）。</p>
+          <button type="button" class="btn btn-primary" id="home-btn-3" data-go="stage3" disabled>🔒 完成第二關後解鎖</button>
+        </section>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-outline" id="homeKnowledgeBtn">📖 查看單元核心知識與教師核對清單</button>
+      </div>
+    </main>
+
+    <!-- View: Stage 1 Time Detective -->
+    <section id="view-stage1" class="card hidden" aria-label="第一關：時間偵探">
+      <div class="stage-nav-bar">
+        <h2 class="stage-heading">⏰ 第一關：Time Detective 時間偵探</h2>
+        <div class="stage-nav-actions">
+          <button type="button" class="btn btn-outline" data-go="home">⬅️ 返回地圖</button>
+          <button type="button" class="btn btn-secondary" id="restart-stage1">🔄 重新開始</button>
+        </div>
+      </div>
+
+      <div id="stage1-play-area">
+        <div class="status-chips">
+          <span class="chip chip-yellow" id="s1-progress">進度：第 1 / 6 題</span>
+          <span class="chip chip-green" id="s1-score">目前答對：0 題</span>
+        </div>
+
+        <div class="clock-stage-layout">
+          <div class="clock-wrap">
+            <svg id="analog-clock" class="clock-svg" viewBox="0 0 240 240" role="img" aria-label="指針時鐘">
+              <circle cx="120" cy="120" r="110" fill="#ffffff" stroke="#13315c" stroke-width="8"></circle>
+              <circle cx="120" cy="120" r="100" fill="#f0f9ff" stroke="#bae6fd" stroke-width="2"></circle>
+              <g id="clock-ticks"></g>
+              <g id="clock-numbers"></g>
+              <!-- Hour hand -->
+              <line id="hour-hand" x1="120" y1="120" x2="120" y2="66" stroke="#0b1f3a" stroke-width="8" stroke-linecap="round"></line>
+              <!-- Minute hand -->
+              <line id="minute-hand" x1="120" y1="120" x2="120" y2="38" stroke="#ea580c" stroke-width="5" stroke-linecap="round"></line>
+              <circle cx="120" cy="120" r="8" fill="#facc15" stroke="#0b1f3a" stroke-width="3"></circle>
+            </svg>
+            <p class="clock-prompt" id="s1-clock-prompt">🔍 請觀察指針，選出正確的英文時間！</p>
+          </div>
+
+          <div>
+            <div class="options-list" id="s1-options"></div>
+            <div id="s1-feedback" class="feedback-box hidden"></div>
+            <div class="stage-footer-action">
+              <button type="button" class="btn btn-primary" id="s1-next-btn" disabled>下一題 ➡️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stage1-complete" class="complete-panel hidden">
+        <div style="font-size: 2.5rem;">🎉</div>
+        <h3>第一關完成！時間線索已全部破解！</h3>
+        <div class="score-big" id="s1-final-score">6 題答對 0 題</div>
+        <div class="goal-badge">🎯 <strong>對應教學目標 1：</strong>學生能辨認並正確使用英文時間表達方式 past、to、half past 及 a quarter。</div>
+        <div class="action-row">
+          <button type="button" class="btn btn-success" id="s1-unlock-next">🔓 前往第二關：文法分類王</button>
+          <button type="button" class="btn btn-secondary" id="s1-replay-btn">🔄 再玩一次</button>
+          <button type="button" class="btn btn-outline" data-go="home">⬅️ 返回地圖</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Stage 2 Grammar Sort -->
+    <section id="view-stage2" class="card hidden" aria-label="第二關：文法分類王">
+      <div class="stage-nav-bar">
+        <h2 class="stage-heading">🗂️ 第二關：Grammar Sort 文法分類王</h2>
+        <div class="stage-nav-actions">
+          <button type="button" class="btn btn-outline" data-go="home">⬅️ 返回地圖</button>
+          <button type="button" class="btn btn-secondary" id="restart-stage2">🔄 重新開始</button>
+        </div>
+      </div>
+
+      <div class="grammar-hint-banner">
+        <div>📘 <strong>Past Continuous（過去進行式）</strong> = was/were + V-ing</div>
+        <div>📗 <strong>Simple Past（過去簡單式）</strong> = 過去式動詞</div>
+      </div>
+
+      <div id="stage2-play-area">
+        <div class="status-chips">
+          <span class="chip chip-yellow" id="s2-progress">待分類卡片：8 張</span>
+          <span class="chip chip-green" id="s2-accuracy-live">首次一次答對：0 / 8</span>
+        </div>
+
+        <div class="sort-instruction" id="s2-instruction">
+          💡 操作方式：可用滑鼠或手指「拖拉卡片」到下方分類區；也可「先點選卡片」，再「點選目標分類區」！
+        </div>
+
+        <div class="cards-pool" id="s2-pool" aria-label="待分類英文句子卡"></div>
+
+        <div id="s2-feedback" class="feedback-box hidden" style="margin-bottom: 14px;"></div>
+
+        <div class="zones-grid">
+          <div class="drop-zone" id="zone-pc" data-zone="Past Continuous">
+            <button type="button" class="zone-header-btn" data-zone-btn="Past Continuous">
+              <span>A. Past Continuous（過去進行式）</span>
+              <span class="zone-formula">was/were + V-ing</span>
+            </button>
+            <div class="zone-items" id="zone-items-pc"></div>
+          </div>
+
+          <div class="drop-zone" id="zone-sp" data-zone="Simple Past">
+            <button type="button" class="zone-header-btn" data-zone-btn="Simple Past">
+              <span>B. Simple Past（過去簡單式）</span>
+              <span class="zone-formula">過去式動詞</span>
+            </button>
+            <div class="zone-items" id="zone-items-sp"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stage2-complete" class="complete-panel hidden">
+        <div style="font-size: 2.5rem;">🌟</div>
+        <h3>第二關完成！8 張句子卡全部分類完畢！</h3>
+        <div class="score-big" id="s2-final-accuracy">分類正確率：100%</div>
+        <p id="s2-final-detail" style="margin: 4px 0 8px; font-weight: 700; color: var(--slate-700);"></p>
+        <div class="goal-badge">🎯 <strong>對應教學目標 2：</strong>學生能分辨過去進行式與過去簡單式的使用時機。</div>
+        <div id="s2-review-grid" class="zones-grid" style="text-align: left; margin-bottom: 14px;"></div>
+        <div class="action-row">
+          <button type="button" class="btn btn-success" id="s2-unlock-next">🔓 前往第三關：情境解謎</button>
+          <button type="button" class="btn btn-secondary" id="s2-replay-btn">🔄 再玩一次</button>
+          <button type="button" class="btn btn-outline" data-go="home">⬅️ 返回地圖</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Stage 3 What Happened -->
+    <section id="view-stage3" class="card hidden" aria-label="第三關：情境解謎">
+      <div class="stage-nav-bar">
+        <h2 class="stage-heading">🧩 第三關：What Happened? 情境解謎</h2>
+        <div class="stage-nav-actions">
+          <button type="button" class="btn btn-outline" data-go="home">⬅️ 返回地圖</button>
+          <button type="button" class="btn btn-secondary" id="restart-stage3">🔄 重新開始</button>
+        </div>
+      </div>
+
+      <div class="grammar-hint-banner">
+        <div style="grid-column: 1 / -1;">🧩 <strong>句型提示：</strong> S + was/were + V-ing + when + S + 過去式動詞</div>
+      </div>
+
+      <div id="stage3-play-area">
+        <div class="status-chips">
+          <span class="chip chip-yellow" id="s3-progress">進度：第 1 / 5 題</span>
+          <span class="chip chip-green" id="s3-score">目前答對：0 題</span>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-emoji" id="s3-emoji">🍽️📞</div>
+          <p class="scenario-text" id="s3-scenario"></p>
+        </div>
+
+        <div class="options-list" id="s3-options"></div>
+        <div id="s3-feedback" class="feedback-box hidden"></div>
+
+        <div class="stage-footer-action">
+          <button type="button" class="btn btn-primary" id="s3-next-btn" disabled>下一題 ➡️</button>
+        </div>
+      </div>
+
+      <div id="stage3-complete" class="complete-panel hidden">
+        <div style="font-size: 2.5rem;">🕵️‍♀️</div>
+        <h3>第三關完成！所有現場謎題都解開了！</h3>
+        <div class="score-big" id="s3-final-score">5 題答對 0 題</div>
+        <div class="goal-badge">🎯 <strong>對應教學目標 3：</strong>學生能運用過去進行式搭配 when 描述過去發生的事件。</div>
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="s3-to-reward">🏆 查看三關總成績與獎勵</button>
+          <button type="button" class="btn btn-secondary" id="s3-replay-btn">🔄 再玩一次</button>
+          <button type="button" class="btn btn-outline" data-go="home">⬅️ 返回地圖</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Final Reward Screen -->
+    <section id="view-reward" class="card hidden" aria-label="總成績與獎勵畫面">
+      <div class="stage-nav-bar">
+        <h2 class="stage-heading">🏆 時間偵探大冒險・結算獎勵</h2>
+        <div class="stage-nav-actions">
+          <button type="button" class="btn btn-outline" data-go="home">⬅️ 返回地圖</button>
+          <button type="button" class="btn btn-secondary" id="restart-all-btn">🔄 重新挑戰全部</button>
+        </div>
+      </div>
+
+      <div class="complete-panel" style="margin-top: 0;">
+        <div style="font-size: 3.2rem;" id="reward-medal">🏆</div>
+        <h3 id="reward-rank-title">金牌時間大偵探！</h3>
+        <div class="score-big" id="reward-total-score">總成績：19 / 19</div>
+
+        <div class="reward-summary-grid">
+          <div class="reward-stat">
+            <span>⏰ 第一關：時間偵探</span>
+            <span id="reward-s1">0 / 6</span>
+          </div>
+          <div class="reward-stat">
+            <span>🗂️ 第二關：文法分類王</span>
+            <span id="reward-s2">0 / 8 (0%)</span>
+          </div>
+          <div class="reward-stat">
+            <span>🧩 第三關：情境解謎</span>
+            <span id="reward-s3">0 / 5</span>
+          </div>
+        </div>
+
+        <div class="goal-badge" id="reward-learning-feedback" style="width: 100%;"></div>
+
+        <div class="notice-pill" style="text-align: left; margin-top: 10px;">
+          <span>👩‍🏫</span>
+          <span><strong>教材核對提醒：</strong>本練習使用原創例句，未經教師核對之教材特定內容須「核對後才計分」。作答結果僅顯示於本機畫面，不會上傳或保存個資。</span>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="reward-restart-all">🔄 從第一關重新冒險</button>
+          <button type="button" class="btn btn-outline" id="reward-open-teacher">👩‍🏫 開啟教師核對清單</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Teacher Checklist & Core Knowledge Modal -->
+  <div id="teacher-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">👩‍🏫 教師核對清單與單元核心知識</h2>
+        <button type="button" class="btn btn-outline" id="closeTeacherBtn" style="min-height: 48px; padding: 6px 14px;">✖ 關閉</button>
+      </div>
+
+      <div class="notice-pill">
+        <span>📌</span>
+        <span>本工單的原創練習題可先作為一般文法練習；未經教師核對的教材特定內容須標示「核對後才計分」。</span>
+      </div>
+
+      <div class="knowledge-section">
+        <h3>1. 時間表達</h3>
+        <ul>
+          <li><strong>past</strong>：表示過了幾分鐘。</li>
+          <li><strong>to</strong>：表示距離下一個整點還有幾分鐘。</li>
+          <li><strong>half past</strong>：30 分鐘。</li>
+          <li><strong>a quarter past</strong>：15 分鐘。</li>
+          <li><strong>a quarter to</strong>：距離整點 15 分鐘。</li>
+        </ul>
+      </div>
+
+      <div class="knowledge-section">
+        <h3>2. 過去進行式</h3>
+        <ul>
+          <li><strong>was + V-ing</strong> / <strong>were + V-ing</strong></li>
+          <li>I / He / She / It 使用 <strong>was</strong>。</li>
+          <li>You / We / They 使用 <strong>were</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="knowledge-section">
+        <h3>3. 過去進行式與過去簡單式</h3>
+        <ul>
+          <li>持續進行中的動作使用<strong>過去進行式</strong>。</li>
+          <li>過去某時發生的事件使用<strong>過去簡單式</strong>。</li>
+          <li><strong>when</strong> 可連接兩個過去事件，描述當時正在進行的動作與另一個事件。</li>
+        </ul>
+      </div>
+
+      <h3 style="margin: 14px 0 8px; color: var(--navy-900);">✅ 教師核對清單（使用前請確認）</h3>
+      <ul class="teacher-check-list">
+        <li class="teacher-check-item">
+          <input type="checkbox" id="tc-1">
+          <label for="tc-1">確認學校使用的翰林第三冊是否為 114 學年度版本。</label>
+        </li>
+        <li class="teacher-check-item">
+          <input type="checkbox" id="tc-2">
+          <label for="tc-2">核對課本 Unit 3 的時間表達範圍。</label>
+        </li>
+        <li class="teacher-check-item">
+          <input type="checkbox" id="tc-3">
+          <label for="tc-3">核對課本所列不規則動詞過去式。</label>
+        </li>
+        <li class="teacher-check-item">
+          <input type="checkbox" id="tc-4">
+          <label for="tc-4">確認課本對 when 句型的教學範圍。</label>
+        </li>
+        <li class="teacher-check-item">
+          <input type="checkbox" id="tc-5">
+          <label for="tc-5">確認課本是否有指定的時間表達方式。</label>
+        </li>
+        <li class="teacher-check-item">
+          <input type="checkbox" id="tc-6">
+          <label for="tc-6">本工單的原創練習題可先作為一般文法練習；未經教師核對的教材特定內容須標示「核對後才計分」。</label>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         Data Definitions (from spec)
+      ----------------------------- */
+      const STAGE1_QUESTIONS = [
+        {
+          hour: 2,
+          minute: 15,
+          display: "2:15",
+          options: [
+            { key: "A", text: "It's a quarter past two." },
+            { key: "B", text: "It's a quarter to two." },
+            { key: "C", text: "It's half past two." },
+            { key: "D", text: "It's twenty to three." }
+          ],
+          answer: "A",
+          detail: "2:15 是 2 點過了 15 分鐘，15 分鐘可用 a quarter past，因此是 It's a quarter past two."
+        },
+        {
+          hour: 2,
+          minute: 30,
+          display: "2:30",
+          options: [
+            { key: "A", text: "It's a quarter past two." },
+            { key: "B", text: "It's half past two." },
+            { key: "C", text: "It's a quarter to three." },
+            { key: "D", text: "It's ten to three." }
+          ],
+          answer: "B",
+          detail: "2:30 是 2 點過了 30 分鐘，30 分鐘使用 half past，因此是 It's half past two."
+        },
+        {
+          hour: 2,
+          minute: 45,
+          display: "2:45",
+          options: [
+            { key: "A", text: "It's a quarter past three." },
+            { key: "B", text: "It's half past two." },
+            { key: "C", text: "It's a quarter to three." },
+            { key: "D", text: "It's twenty to three." }
+          ],
+          answer: "C",
+          detail: "2:45 距離下一個整點 3:00 還有 15 分鐘，使用 a quarter to，因此是 It's a quarter to three."
+        },
+        {
+          hour: 2,
+          minute: 40,
+          display: "2:40",
+          options: [
+            { key: "A", text: "It's twenty to three." },
+            { key: "B", text: "It's twenty past two." },
+            { key: "C", text: "It's ten to three." },
+            { key: "D", text: "It's half past two." }
+          ],
+          answer: "A",
+          detail: "2:40 距離 3:00 還有 20 分鐘（60 - 40 = 20），用 to 表達為 It's twenty to three."
+        },
+        {
+          hour: 1,
+          minute: 5,
+          display: "1:05",
+          options: [
+            { key: "A", text: "It's five to one." },
+            { key: "B", text: "It's five past one." },
+            { key: "C", text: "It's a quarter past one." },
+            { key: "D", text: "It's ten past one." }
+          ],
+          answer: "B",
+          detail: "1:05 是 1 點過了 5 分鐘，已經過了幾分鐘要用 past，因此是 It's five past one."
+        },
+        {
+          hour: 6,
+          minute: 50,
+          display: "6:50",
+          options: [
+            { key: "A", text: "It's ten past six." },
+            { key: "B", text: "It's fifty past six." },
+            { key: "C", text: "It's ten to seven." },
+            { key: "D", text: "It's half past six." }
+          ],
+          answer: "C",
+          detail: "6:50 距離 7:00 還有 10 分鐘，超過 30 分鐘通常用 to 搭配下一個整點，因此是 It's ten to seven."
+        }
+      ];
+
+      const TIME_GENERAL_RULE = "解說重點：past 表示已經過了幾分鐘；to 表示距離下一個整點還有幾分鐘。30 分鐘使用 half past；15 分鐘可使用 a quarter past 或 a quarter to。";
+
+      const STAGE2_CARDS = [
+        {
+          id: "c1",
+          sentence: "Mom was doing the dishes.",
+          category: "Past Continuous",
+          explanation: "正在洗碗，表示過去某時刻持續進行的動作。"
+        },
+        {
+          id: "c5",
+          sentence: "I cleaned my room yesterday.",
+          category: "Simple Past",
+          explanation: "昨天打掃了房間，表示過去完成的動作。"
+        },
+        {
+          id: "c2",
+          sentence: "I was watching TV.",
+          category: "Past Continuous",
+          explanation: "正在看電視。"
+        },
+        {
+          id: "c6",
+          sentence: "She called me last night.",
+          category: "Simple Past",
+          explanation: "昨晚打電話給我。"
+        },
+        {
+          id: "c3",
+          sentence: "Dad was cooking dinner.",
+          category: "Past Continuous",
+          explanation: "正在煮晚餐。"
+        },
+        {
+          id: "c7",
+          sentence: "He opened the door.",
+          category: "Simple Past",
+          explanation: "他打開了門。"
+        },
+        {
+          id: "c4",
+          sentence: "They were playing basketball.",
+          category: "Past Continuous",
+          explanation: "正在打籃球。"
+        },
+        {
+          id: "c8",
+          sentence: "We visited Grandma last Sunday.",
+          category: "Simple Past",
+          explanation: "上星期日拜訪了奶奶。"
+        }
+      ];
+
+      const STAGE3_QUESTIONS = [
+        {
+          emoji: "🍽️📞",
+          scenario: "1. 昨天晚上八點，Amy 正在洗碗，電話突然響了。",
+          options: [
+            { key: "A", text: "Amy was doing the dishes when the phone rang.", wrongReason: "" },
+            { key: "B", text: "Amy did the dishes when the phone was ringing.", wrongReason: "這句把「持續洗碗」和「突然響鈴」的時態對調了！" },
+            { key: "C", text: "Amy is doing the dishes when the phone rang.", wrongReason: "is doing 是現在進行式，但情境是「昨天晚上八點」，應使用過去進行式 was doing。" },
+            { key: "D", text: "Amy were doing the dishes when the phone rang.", wrongReason: "主詞 Amy 是第三人稱單數，應搭配 was 而非 were。" }
+          ],
+          answer: "A",
+          explanation: "持續進行的動作用 was doing，突然發生的動作用 rang。"
+        },
+        {
+          emoji: "📺🏠",
+          scenario: "2. 當爸爸回家時，Tom 正在看電視。",
+          options: [
+            { key: "A", text: "Tom watched TV when Dad was coming home.", wrongReason: "當時持續進行的是「Tom 看電視」，應用 was watching；「爸爸回家」用 came home。" },
+            { key: "B", text: "Tom was watching TV when Dad came home.", wrongReason: "" },
+            { key: "C", text: "Tom is watching TV when Dad came home.", wrongReason: "is watching 是現在進行式，過去事件應使用 was watching。" },
+            { key: "D", text: "Tom were watching TV when Dad came home.", wrongReason: "主詞 Tom 是單數，應搭配 was 而非 were。" }
+          ],
+          answer: "B",
+          explanation: "Tom 當時正在看電視，使用 was watching；爸爸回家是 came home。"
+        },
+        {
+          emoji: "📝📱",
+          scenario: "3. 當 Mary 打電話時，我正在寫作業。",
+          options: [
+            { key: "A", text: "I did my homework when Mary was calling.", wrongReason: "持續進行的是「我正在寫作業」，應用 was doing；「Mary 打電話」用 called。" },
+            { key: "B", text: "I am doing my homework when Mary called.", wrongReason: "am doing 是現在進行式，不符合過去情境，應改為 was doing。" },
+            { key: "C", text: "I was doing my homework when Mary called.", wrongReason: "" },
+            { key: "D", text: "I were doing my homework when Mary called.", wrongReason: "主詞 I 只能搭配 was，不能用 were。" }
+          ],
+          answer: "C",
+          explanation: "主詞 I 搭配 was，持續動作用 doing。"
+        },
+        {
+          emoji: "👩‍🏫💬",
+          scenario: "4. 當老師走進教室時，學生正在聊天。",
+          options: [
+            { key: "A", text: "The students were talking when the teacher walked into the classroom.", wrongReason: "" },
+            { key: "B", text: "The students was talking when the teacher walked into the classroom.", wrongReason: "主詞 The students 是複數，應搭配 were 而非 was。" },
+            { key: "C", text: "The students talked when the teacher was walking into the classroom.", wrongReason: "當時持續進行的動作是「學生正在聊天」，應用 were talking；「走進教室」用 walked。" },
+            { key: "D", text: "The students are talking when the teacher walked into the classroom.", wrongReason: "are talking 是現在進行式，過去事件應使用 were talking。" }
+          ],
+          answer: "A",
+          explanation: "主詞 The students 為複數，使用 were talking。"
+        },
+        {
+          emoji: "😴🚪",
+          scenario: "5. 當我正在睡覺時，媽媽打開了房門。",
+          options: [
+            { key: "A", text: "I slept when Mom was opening the door.", wrongReason: "持續進行的是「我正在睡覺」，應用 was sleeping；「打開房門」用 opened。" },
+            { key: "B", text: "I was sleeping when Mom opened the door.", wrongReason: "" },
+            { key: "C", text: "I am sleeping when Mom opened the door.", wrongReason: "am sleeping 是現在進行式，應改用過去進行式 was sleeping。" },
+            { key: "D", text: "I were sleeping when Mom opened the door.", wrongReason: "主詞 I 應搭配 was，不能使用 were。" }
+          ],
+          answer: "B",
+          explanation: "was sleeping 表示持續動作，opened 表示突然發生的動作。"
+        }
+      ];
+
+      /* -----------------------------
+         App State (in-memory only)
+      ----------------------------- */
+      const state = {
+        view: "home",
+        unlocked: {
+          stage1: true,
+          stage2: false,
+          stage3: false,
+          reward: false
+        },
+        completed: {
+          stage1: false,
+          stage2: false,
+          stage3: false
+        },
+        s1: {
+          index: 0,
+          correct: 0,
+          answered: false
+        },
+        s2: {
+          poolIds: [],
+          placed: {
+            "Past Continuous": [],
+            "Simple Past": []
+          },
+          attemptedIds: {},
+          firstTryCorrect: 0,
+          selectedId: null
+        },
+        s3: {
+          index: 0,
+          correct: 0,
+          answered: false
+        }
+      };
+
+      /* -----------------------------
+         DOM Helpers
+      ----------------------------- */
+      const $ = (id) => document.getElementById(id);
+
+      function buildClockDial() {
+        const ticksGroup = $("clock-ticks");
+        const numsGroup = $("clock-numbers");
+        ticksGroup.innerHTML = "";
+        numsGroup.innerHTML = "";
+
+        const svgNS = ticksGroup.namespaceURI;
+        for (let i = 0; i < 60; i++) {
+          const angle = (i * 6 - 90) * (Math.PI / 180);
+          const isHour = i % 5 === 0;
+          const rOuter = 96;
+          const rInner = isHour ? 85 : 91;
+          const line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", (120 + Math.cos(angle) * rInner).toFixed(1));
+          line.setAttribute("y1", (120 + Math.sin(angle) * rInner).toFixed(1));
+          line.setAttribute("x2", (120 + Math.cos(angle) * rOuter).toFixed(1));
+          line.setAttribute("y2", (120 + Math.sin(angle) * rOuter).toFixed(1));
+          line.setAttribute("stroke", isHour ? "#13315c" : "#94a3b8");
+          line.setAttribute("stroke-width", isHour ? "3" : "1.5");
+          line.setAttribute("stroke-linecap", "round");
+          ticksGroup.appendChild(line);
+        }
+
+        for (let h = 1; h <= 12; h++) {
+          const angle = (h * 30 - 90) * (Math.PI / 180);
+          const rNum = 72;
+          const text = document.createElementNS(svgNS, "text");
+          text.setAttribute("x", (120 + Math.cos(angle) * rNum).toFixed(1));
+          text.setAttribute("y", (120 + Math.sin(angle) * rNum + 5).toFixed(1));
+          text.setAttribute("text-anchor", "middle");
+          text.setAttribute("font-size", "16");
+          text.setAttribute("font-weight", "800");
+          text.setAttribute("fill", "#0b1f3a");
+          text.textContent = String(h);
+          numsGroup.appendChild(text);
+        }
+      }
+
+      function setClockHands(hour, minute) {
+        const hourDeg = ((hour % 12) + minute / 60) * 30;
+        const minDeg = minute * 6;
+        const hRad = (hourDeg - 90) * (Math.PI / 180);
+        const mRad = (minDeg - 90) * (Math.PI / 180);
+
+        const hourHand = $("hour-hand");
+        hourHand.setAttribute("x2", (120 + Math.cos(hRad) * 52).toFixed(1));
+        hourHand.setAttribute("y2", (120 + Math.sin(hRad) * 52).toFixed(1));
+
+        const minHand = $("minute-hand");
+        minHand.setAttribute("x2", (120 + Math.cos(mRad) * 80).toFixed(1));
+        minHand.setAttribute("y2", (120 + Math.sin(mRad) * 80).toFixed(1));
+
+        $("analog-clock").setAttribute("aria-label", "指針時鐘顯示 " + hour + " 點 " + String(minute).padStart(2, "0") + " 分");
+      }
+
+      function updateNavigationUI() {
+        const views = ["home", "stage1", "stage2", "stage3", "reward"];
+        views.forEach((v) => {
+          $("view-" + v).classList.toggle("hidden", state.view !== v);
+        });
+
+        const navMap = [
+          { key: "stage1", iconId: "nav-icon-1", baseIcon: "⏰" },
+          { key: "stage2", iconId: "nav-icon-2", baseIcon: "🗂️" },
+          { key: "stage3", iconId: "nav-icon-3", baseIcon: "🧩" },
+          { key: "reward", iconId: "nav-icon-reward", baseIcon: "🏆" }
+        ];
+
+        navMap.forEach((item) => {
+          const btn = $("nav-" + item.key);
+          const unlocked = state.unlocked[item.key];
+          const done = item.key === "reward" ? state.completed.stage3 : state.completed[item.key];
+          btn.disabled = !unlocked;
+          btn.classList.toggle("active", state.view === item.key);
+          btn.classList.toggle("completed", done);
+          $(item.iconId).textContent = !unlocked ? "🔒" : (done && item.key !== "reward" ? "✅" : item.baseIcon);
+        });
+
+        // Home cards
+        [1, 2, 3].forEach((n) => {
+          const key = "stage" + n;
+          const card = $("home-card-" + n);
+          const tag = $("home-tag-" + n);
+          const btn = $("home-btn-" + n);
+          const unlocked = state.unlocked[key];
+          const done = state.completed[key];
+
+          card.classList.toggle("unlocked", unlocked);
+          card.classList.toggle("done", done);
+          btn.disabled = !unlocked;
+
+          if (done) {
+            tag.className = "stage-tag tag-done";
+            if (n === 1) tag.textContent = "已完成 (" + state.s1.correct + "/6)";
+            if (n === 2) tag.textContent = "已完成 (" + state.s2.firstTryCorrect + "/8)";
+            if (n === 3) tag.textContent = "已完成 (" + state.s3.correct + "/5)";
+            btn.textContent = "🔁 再次挑戰第 " + n + " 關";
+          } else if (unlocked) {
+            tag.className = "stage-tag tag-open";
+            tag.textContent = "已解鎖";
+            btn.textContent = "🚀 開始第 " + n + " 關";
+          } else {
+            tag.className = "stage-tag tag-lock";
+            tag.textContent = "🔒 過關解鎖";
+            btn.textContent = "🔒 完成第 " + (n - 1) + " 關後解鎖";
+          }
+        });
+      }
+
+      function goToView(viewName) {
+        if (viewName !== "home" && !state.unlocked[viewName]) return;
+        state.view = viewName;
+        updateNavigationUI();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* -----------------------------
+         Stage 1: Time Detective
+      ----------------------------- */
+      function initStage1() {
+        state.s1 = { index: 0, correct: 0, answered: false };
+        $("stage1-play-area").classList.remove("hidden");
+        $("stage1-complete").classList.add("hidden");
+        renderStage1Question();
+      }
+
+      function renderStage1Question() {
+        const q = STAGE1_QUESTIONS[state.s1.index];
+        state.s1.answered = false;
+
+        $("s1-progress").textContent = "進度：第 " + (state.s1.index + 1) + " / " + STAGE1_QUESTIONS.length + " 題";
+        $("s1-score").textContent = "目前答對：" + state.s1.correct + " 題";
+        $("s1-clock-prompt").textContent = "🔍 請觀察指針，選出正確的英文時間！";
+        setClockHands(q.hour, q.minute);
+
+        const optionsEl = $("s1-options");
+        optionsEl.innerHTML = "";
+        q.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.dataset.key = opt.key;
+          btn.innerHTML = '<span class="option-letter">' + opt.key + '</span><span class="option-text">' + opt.text + '</span>';
+          btn.addEventListener("click", () => handleStage1Answer(opt.key));
+          optionsEl.appendChild(btn);
+        });
+
+        const fb = $("s1-feedback");
+        fb.className = "feedback-box hidden";
+        fb.innerHTML = "";
+
+        const nextBtn = $("s1-next-btn");
+        nextBtn.disabled = true;
+        nextBtn.textContent = state.s1.index === STAGE1_QUESTIONS.length - 1 ? "查看第一關成績 🎯" : "下一題 ➡️";
+      }
+
+      function handleStage1Answer(chosenKey) {
+        if (state.s1.answered) return;
+        state.s1.answered = true;
+
+        const q = STAGE1_QUESTIONS[state.s1.index];
+        const isCorrect = chosenKey === q.answer;
+        if (isCorrect) state.s1.correct += 1;
+
+        $("s1-score").textContent = "目前答對：" + state.s1.correct + " 題";
+        $("s1-clock-prompt").textContent = "🕒 時鐘時間：" + q.display;
+
+        const btns = $("s1-options").querySelectorAll(".option-btn");
+        btns.forEach((btn) => {
+          btn.disabled = true;
+          const k = btn.dataset.key;
+          if (k === q.answer) btn.classList.add("is-correct");
+          if (k === chosenKey && !isCorrect) btn.classList.add("is-wrong");
+        });
+
+        const correctOpt = q.options.find((o) => o.key === q.answer);
+        const fb = $("s1-feedback");
+        fb.className = "feedback-box " + (isCorrect ? "correct" : "wrong");
+        fb.innerHTML =
+          '<p class="feedback-title">' + (isCorrect ? "✅ 答對了！太棒了！" : "💡 需要修正喔！") + "</p>" +
+          '<p class="feedback-body"><strong>正確答案：' + correctOpt.key + ". " + correctOpt.text + "</strong><br>" + q.detail + "</p>" +
+          '<div class="feedback-rule">' + TIME_GENERAL_RULE + "</div>";
+
+        $("s1-next-btn").disabled = false;
+      }
+
+      function nextStage1Step() {
+        if (!state.s1.answered) return;
+        if (state.s1.index < STAGE1_QUESTIONS.length - 1) {
+          state.s1.index += 1;
+          renderStage1Question();
+        } else {
+          state.completed.stage1 = true;
+          state.unlocked.stage2 = true;
+          $("stage1-play-area").classList.add("hidden");
+          $("stage1-complete").classList.remove("hidden");
+          $("s1-final-score").textContent = "6 題答對 " + state.s1.correct + " 題";
+          updateNavigationUI();
+        }
+      }
+
+      /* -----------------------------
+         Stage 2: Grammar Sort
+      ----------------------------- */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function initStage2() {
+        const shuffled = shuffleArray(STAGE2_CARDS);
+        state.s2 = {
+          poolIds: shuffled.map((c) => c.id),
+          placed: {
+            "Past Continuous": [],
+            "Simple Past": []
+          },
+          attemptedIds: {},
+          firstTryCorrect: 0,
+          selectedId: null
+        };
+        $("stage2-play-area").classList.remove("hidden");
+        $("stage2-complete").classList.add("hidden");
+        const fb = $("s2-feedback");
+        fb.className = "feedback-box hidden";
+        fb.innerHTML = "";
+        renderStage2();
+      }
+
+      function getCardById(id) {
+        return STAGE2_CARDS.find((c) => c.id === id);
+      }
+
+      function renderStage2() {
+        const remaining = state.s2.poolIds.length;
+        $("s2-progress").textContent = "待分類卡片：" + remaining + " 張";
+        $("s2-accuracy-live").textContent = "首次一次答對：" + state.s2.firstTryCorrect + " / 8";
+
+        const poolEl = $("s2-pool");
+        poolEl.innerHTML = "";
+
+        state.s2.poolIds.forEach((id) => {
+          const cardData = getCardById(id);
+          const el = document.createElement("div");
+          el.className = "sort-card" + (state.s2.selectedId === id ? " selected" : "");
+          el.dataset.cardId = id;
+          el.setAttribute("role", "button");
+          el.setAttribute("tabindex", "0");
+          el.setAttribute("aria-label", "句子卡：" + cardData.sentence);
+          el.innerHTML =
+            '<span class="sort-card-sentence">' + cardData.sentence + '</span>' +
+            '<span class="sort-card-grip" aria-hidden="true">' + (state.s2.selectedId === id ? "✨ 已選取" : "⠿ 拖拉／點選") + '</span>';
+
+          attachCardPointerHandlers(el, id);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleCardSelection(id);
+            }
+          });
+          poolEl.appendChild(el);
+        });
+
+        // Update zones
+        const zonePC = $("zone-pc");
+        const zoneSP = $("zone-sp");
+        const hasSelected = Boolean(state.s2.selectedId);
+        zonePC.classList.toggle("ready-target", hasSelected);
+        zoneSP.classList.toggle("ready-target", hasSelected);
+
+        renderZoneItems("Past Continuous", "zone-items-pc");
+        renderZoneItems("Simple Past", "zone-items-sp");
+      }
+
+      function renderZoneItems(category, containerId) {
+        const container = $(containerId);
+        container.innerHTML = "";
+        state.s2.placed[category].forEach((id) => {
+          const cardData = getCardById(id);
+          const item = document.createElement("div");
+          item.className = "sorted-item";
+          item.innerHTML =
+            '<div class="sorted-item-en">✅ ' + cardData.sentence + '</div>' +
+            '<div class="sorted-item-zh">' + cardData.explanation + '</div>';
+          container.appendChild(item);
+        });
+      }
+
+      function toggleCardSelection(cardId) {
+        state.s2.selectedId = state.s2.selectedId === cardId ? null : cardId;
+        renderStage2();
+      }
+
+      function attemptPlaceCard(cardId, targetZone) {
+        const cardData = getCardById(cardId);
+        if (!cardData) return;
+
+        const isFirstAttempt = !state.s2.attemptedIds[cardId];
+        state.s2.attemptedIds[cardId] = true;
+
+        const fb = $("s2-feedback");
+
+        if (cardData.category === targetZone) {
+          if (isFirstAttempt) state.s2.firstTryCorrect += 1;
+          state.s2.poolIds = state.s2.poolIds.filter((id) => id !== cardId);
+          state.s2.placed[targetZone].push(cardId);
+          state.s2.selectedId = null;
+
+          fb.className = "feedback-box correct";
+          fb.innerHTML =
+            '<p class="feedback-title">✅ 分類正確！</p>' +
+            '<p class="feedback-body"><strong>' + cardData.sentence + "</strong> → " + targetZone + "<br>" + cardData.explanation + "</p>";
+
+          renderStage2();
+
+          if (state.s2.poolIds.length === 0) {
+            finishStage2();
+          }
+        } else {
+          state.s2.selectedId = null;
+          renderStage2();
+
+          const cardEl = $("s2-pool").querySelector('[data-card-id="' + cardId + '"]');
+          if (cardEl) {
+            cardEl.classList.add("shake");
+            setTimeout(() => cardEl.classList.remove("shake"), 450);
+          }
+
+          const hintText = cardData.category === "Past Continuous"
+            ? "提示：看看句子裡是不是有 was / were 加上 V-ing？那代表過去某時刻「正在持續進行」的動作喔！"
+            : "提示：這句沒有 was/were + V-ing，使用的是過去式動詞（如 -ed 或不規則變化），代表過去發生的動作喔！";
+
+          fb.className = "feedback-box wrong";
+          fb.innerHTML =
+            '<p class="feedback-title">💡 再想一下！卡片已回到原位</p>' +
+            '<p class="feedback-body"><strong>' + cardData.sentence + "</strong><br>" + hintText + "</p>";
+        }
+      }
+
+      function finishStage2() {
+        state.completed.stage2 = true;
+        state.unlocked.stage3 = true;
+
+        const pct = Math.round((state.s2.firstTryCorrect / STAGE2_CARDS.length) * 100);
+        $("stage2-play-area").classList.add("hidden");
+        $("stage2-complete").classList.remove("hidden");
+        $("s2-final-accuracy").textContent = "分類正確率：" + pct + "%";
+        $("s2-final-detail").textContent = "8 張卡片全數完成（首次一次答對 " + state.s2.firstTryCorrect + " / 8 張）";
+
+        const reviewGrid = $("s2-review-grid");
+        reviewGrid.innerHTML = "";
+        ["Past Continuous", "Simple Past"].forEach((cat) => {
+          const box = document.createElement("div");
+          box.className = "drop-zone";
+          box.style.borderStyle = "solid";
+          const title = cat === "Past Continuous" ? "A. Past Continuous（過去進行式）" : "B. Simple Past（過去簡單式）";
+          let html = '<div style="font-weight:800; color:var(--navy-900); margin-bottom:8px;">' + title + "</div><div class='zone-items'>";
+          STAGE2_CARDS.filter((c) => c.category === cat).forEach((c) => {
+            html += '<div class="sorted-item"><div class="sorted-item-en">✅ ' + c.sentence + '</div><div class="sorted-item-zh">' + c.explanation + "</div></div>";
+          });
+          html += "</div>";
+          box.innerHTML = html;
+          reviewGrid.appendChild(box);
+        });
+
+        updateNavigationUI();
+      }
+
+      // Unified Pointer Drag + Tap handler for Mouse & Touch
+      function attachCardPointerHandlers(el, cardId) {
+        let startX = 0;
+        let startY = 0;
+        let dragging = false;
+        let clone = null;
+        let offsetX = 0;
+        let offsetY = 0;
+        let activePointerId = null;
+
+        function clearDropHighlights() {
+          $("zone-pc").classList.remove("drag-over");
+          $("zone-sp").classList.remove("drag-over");
+        }
+
+        function getDropZoneAtPoint(x, y) {
+          const zones = [$("zone-pc"), $("zone-sp")];
+          for (let i = 0; i < zones.length; i++) {
+            const rect = zones[i].getBoundingClientRect();
+            if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+              return zones[i];
+            }
+          }
+          return null;
+        }
+
+        el.addEventListener("pointerdown", (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          activePointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          dragging = false;
+          const rect = el.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+          if (el.setPointerCapture) {
+            try { el.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (activePointerId !== e.pointerId) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+
+          if (!dragging && Math.hypot(dx, dy) >= 8) {
+            dragging = true;
+            const rect = el.getBoundingClientRect();
+            clone = el.cloneNode(true);
+            clone.classList.add("drag-clone");
+            clone.style.width = rect.width + "px";
+            clone.style.left = (e.clientX - offsetX) + "px";
+            clone.style.top = (e.clientY - offsetY) + "px";
+            document.body.appendChild(clone);
+            el.style.opacity = "0.35";
+          }
+
+          if (dragging && clone) {
+            clone.style.left = (e.clientX - offsetX) + "px";
+            clone.style.top = (e.clientY - offsetY) + "px";
+            clearDropHighlights();
+            const hovered = getDropZoneAtPoint(e.clientX, e.clientY);
+            if (hovered) hovered.classList.add("drag-over");
+          }
+        });
+
+        function endPointer(e, canceled) {
+          if (activePointerId !== e.pointerId) return;
+          activePointerId = null;
+          clearDropHighlights();
+
+          if (clone) {
+            clone.remove();
+            clone = null;
+          }
+          el.style.opacity = "";
+
+          if (!canceled) {
+            if (dragging) {
+              const target = getDropZoneAtPoint(e.clientX, e.clientY);
+              if (target) {
+                attemptPlaceCard(cardId, target.dataset.zone);
+              }
+            } else {
+              toggleCardSelection(cardId);
+            }
+          }
+          dragging = false;
+        }
+
+        el.addEventListener("pointerup", (e) => endPointer(e, false));
+        el.addEventListener("pointercancel", (e) => endPointer(e, true));
+      }
+
+      /* -----------------------------
+         Stage 3: What Happened?
+      ----------------------------- */
+      function initStage3() {
+        state.s3 = { index: 0, correct: 0, answered: false };
+        $("stage3-play-area").classList.remove("hidden");
+        $("stage3-complete").classList.add("hidden");
+        renderStage3Question();
+      }
+
+      function renderStage3Question() {
+        const q = STAGE3_QUESTIONS[state.s3.index];
+        state.s3.answered = false;
+
+        $("s3-progress").textContent = "進度：第 " + (state.s3.index + 1) + " / " + STAGE3_QUESTIONS.length + " 題";
+        $("s3-score").textContent = "目前答對：" + state.s3.correct + " 題";
+        $("s3-emoji").textContent = q.emoji;
+        $("s3-scenario").textContent = q.scenario;
+
+        const optionsEl = $("s3-options");
+        optionsEl.innerHTML = "";
+        q.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.dataset.key = opt.key;
+          btn.innerHTML = '<span class="option-letter">' + opt.key + '</span><span class="option-text">' + opt.text + '</span>';
+          btn.addEventListener("click", () => handleStage3Answer(opt.key));
+          optionsEl.appendChild(btn);
+        });
+
+        const fb = $("s3-feedback");
+        fb.className = "feedback-box hidden";
+        fb.innerHTML = "";
+
+        const nextBtn = $("s3-next-btn");
+        nextBtn.disabled = true;
+        nextBtn.textContent = state.s3.index === STAGE3_QUESTIONS.length - 1 ? "查看第三關成績 🎯" : "下一題 ➡️";
+      }
+
+      function handleStage3Answer(chosenKey) {
+        if (state.s3.answered) return;
+        state.s3.answered = true;
+
+        const q = STAGE3_QUESTIONS[state.s3.index];
+        const isCorrect = chosenKey === q.answer;
+        if (isCorrect) state.s3.correct += 1;
+
+        $("s3-score").textContent = "目前答對：" + state.s3.correct + " 題";
+
+        const btns = $("s3-options").querySelectorAll(".option-btn");
+        btns.forEach((btn) => {
+          btn.disabled = true;
+          const k = btn.dataset.key;
+          if (k === q.answer) btn.classList.add("is-correct");
+          if (k === chosenKey && !isCorrect) btn.classList.add("is-wrong");
+        });
+
+        const chosenOpt = q.options.find((o) => o.key === chosenKey);
+        const correctOpt = q.options.find((o) => o.key === q.answer);
+        const fb = $("s3-feedback");
+        fb.className = "feedback-box " + (isCorrect ? "correct" : "wrong");
+
+        if (isCorrect) {
+          fb.innerHTML =
+            '<p class="feedback-title">🎉 答對了！偵探推理滿分！</p>' +
+            '<p class="feedback-body"><strong>正解：' + correctOpt.key + ". " + correctOpt.text + "</strong><br>文法解析：" + q.explanation + "</p>";
+        } else {
+          fb.innerHTML =
+            '<p class="feedback-title">💡 答錯囉，看看錯誤原因！</p>' +
+            '<p class="feedback-body"><strong>你的選擇為何不對：</strong>' + chosenOpt.wrongReason + "<br>" +
+            "<strong>正確答案：" + correctOpt.key + ". " + correctOpt.text + "</strong><br>文法解析：" + q.explanation + "</p>";
+        }
+
+        $("s3-next-btn").disabled = false;
+      }
+
+      function nextStage3Step() {
+        if (!state.s3.answered) return;
+        if (state.s3.index < STAGE3_QUESTIONS.length - 1) {
+          state.s3.index += 1;
+          renderStage3Question();
+        } else {
+          state.completed.stage3 = true;
+          state.unlocked.reward = true;
+          $("stage3-play-area").classList.add("hidden");
+          $("stage3-complete").classList.remove("hidden");
+          $("s3-final-score").textContent = "5 題答對 " + state.s3.correct + " 題";
+          updateNavigationUI();
+        }
+      }
+
+      /* -----------------------------
+         Reward Screen
+      ----------------------------- */
+      function renderRewardScreen() {
+        const s1 = state.s1.correct;
+        const s2 = state.s2.firstTryCorrect;
+        const s2Pct = Math.round((s2 / 8) * 100);
+        const s3 = state.s3.correct;
+        const total = s1 + s2 + s3;
+
+        $("reward-s1").textContent = s1 + " / 6";
+        $("reward-s2").textContent = s2 + " / 8 (" + s2Pct + "%)";
+        $("reward-s3").textContent = s3 + " / 5";
+        $("reward-total-score").textContent = "三關總成績：" + total + " / 19";
+
+        let medal = "🔍";
+        let rank = "見習時間偵探！再挑戰一次會更熟練！";
+        if (total >= 17) {
+          medal = "🏆";
+          rank = "傳奇金牌時間大偵探！";
+        } else if (total >= 13) {
+          medal = "⭐";
+          rank = "優秀銀牌時間偵探！";
+        }
+        $("reward-medal").textContent = medal;
+        $("reward-rank-title").textContent = rank;
+
+        const tips = [];
+        if (s1 < 6) tips.push("⏰ 時間表達：再複習 past（已過幾分）、to（差幾分到下個整點）、half past（30 分）與 a quarter（15 分）。");
+        if (s2 < 8) tips.push("🗂️ 時態分辨：Past Continuous 一定要有 was/were + V-ing；Simple Past 則看過去式動詞。");
+        if (s3 < 5) tips.push("🧩 when 句型：當時正在持續的動作用 was/were + V-ing，突然發生的短動作用過去簡單式，並注意主詞單複數搭配 was / were。");
+        if (tips.length === 0) tips.push("🌟 三項教學目標全部滿分達成！你已精熟英文時間表達、過去進行式與 when 句型！");
+
+        $("reward-learning-feedback").innerHTML = "<strong>📋 個人化學習回饋：</strong><br>" + tips.join("<br>");
+      }
+
+      function resetAllStages() {
+        state.unlocked = { stage1: true, stage2: false, stage3: false, reward: false };
+        state.completed = { stage1: false, stage2: false, stage3: false };
+        initStage1();
+        initStage2();
+        initStage3();
+        goToView("stage1");
+      }
+
+      /* -----------------------------
+         Teacher Modal
+      ----------------------------- */
+      function openTeacherModal() {
+        $("teacher-modal").classList.remove("hidden");
+      }
+
+      function closeTeacherModal() {
+        $("teacher-modal").classList.add("hidden");
+      }
+
+      /* -----------------------------
+         Event Wiring
+      ----------------------------- */
+      document.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.nav;
+          if (target === "reward") renderRewardScreen();
+          goToView(target);
+        });
+      });
+
+      document.querySelectorAll("[data-go]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.go;
+          goToView(target);
+        });
+      });
+
+      $("restart-stage1").addEventListener("click", initStage1);
+      $("s1-replay-btn").addEventListener("click", initStage1);
+      $("s1-next-btn").addEventListener("click", nextStage1Step);
+      $("s1-unlock-next").addEventListener("click", () => goToView("stage2"));
+
+      $("restart-stage2").addEventListener("click", initStage2);
+      $("s2-replay-btn").addEventListener("click", initStage2);
+      $("s2-unlock-next").addEventListener("click", () => goToView("stage3"));
+
+      // Click zone or zone header button to place selected card
+      ["zone-pc", "zone-sp"].forEach((zoneId) => {
+        const zoneEl = $(zoneId);
+        zoneEl.addEventListener("click", () => {
+          if (state.s2.selectedId) {
+            attemptPlaceCard(state.s2.selectedId, zoneEl.dataset.zone);
+          }
+        });
+      });
+
+      $("restart-stage3").addEventListener("click", initStage3);
+      $("s3-replay-btn").addEventListener("click", initStage3);
+      $("s3-next-btn").addEventListener("click", nextStage3Step);
+      $("s3-to-reward").addEventListener("click", () => {
+        renderRewardScreen();
+        goToView("reward");
+      });
+
+      $("restart-all-btn").addEventListener("click", resetAllStages);
+      $("reward-restart-all").addEventListener("click", resetAllStages);
+
+      $("openTeacherBtn").addEventListener("click", openTeacherModal);
+      $("homeKnowledgeBtn").addEventListener("click", openTeacherModal);
+      $("reward-open-teacher").addEventListener("click", openTeacherModal);
+      $("closeTeacherBtn").addEventListener("click", closeTeacherModal);
+      $("teacher-modal").addEventListener("click", (e) => {
+        if (e.target === $("teacher-modal")) closeTeacherModal();
+      });
+
+      /* -----------------------------
+         Boot
+      ----------------------------- */
+      buildClockDial();
+      initStage1();
+      initStage2();
+      initStage3();
+      updateNavigationUI();
+    })();
+  </script>
+</body>
+</html>
